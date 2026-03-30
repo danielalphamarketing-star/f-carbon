@@ -4,288 +4,341 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>F/CARBON - Engenharia de Infraestrutura e Loteamentos</title>
+    <meta name="description" content="Soluções completas em infraestrutura e edificações de alto padrão para loteamentos e incorporações em São Paulo." />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #333; }
+        html { scroll-behavior: smooth; }
+        .timeline-line { position: absolute; left: 18px; top: 0; bottom: 0; width: 2px; background: #2D6A65; }
+        .timeline-dot { position: absolute; left: 10px; width: 18px; height: 18px; border-radius: 50%; background: #2D6A65; border: 3px solid #fff; box-shadow: 0 0 0 2px #2D6A65; z-index: 2; }
     </style>
 </head>
 <body>
-    <div id="root"></div>
 
-    <script type="text/babel">
-        const { useState, useEffect } = React;
+<!-- ═══════════════════════════════════════════ -->
+<!-- 1. HEADER FIXO                             -->
+<!-- ═══════════════════════════════════════════ -->
+<header id="header" style="background:#113532;" class="fixed top-0 w-full z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <img src="assets/images/logo-fcon-engenharia-construcoes-01-custom-276x276.png" alt="Fcon Logo" class="h-9 w-auto brightness-0 invert" onerror="this.style.display='none'"/>
+            <img src="assets/images/faviconasset-1-128x128.png" alt="Carbon Logo" class="h-9 w-auto brightness-0 invert" onerror="this.style.display='none'"/>
+        </div>
+        <nav class="hidden md:flex items-center gap-8 text-white text-xs font-semibold uppercase tracking-wider">
+            <a href="#sobre" class="hover:text-[#7dc8c0] transition-colors">Sobre Nós</a>
+            <a href="#obras" class="hover:text-[#7dc8c0] transition-colors">Obras</a>
+            <a href="#obras" class="hover:text-[#7dc8c0] transition-colors">Portfólio</a>
+            <a href="#contato" class="hover:text-[#7dc8c0] transition-colors">Contato</a>
+        </nav>
+        <button class="md:hidden text-white" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-[#113532] border-t border-white/10 px-6 pb-4">
+        <a href="#sobre" class="block py-3 text-white text-sm font-semibold uppercase border-b border-white/10">Sobre Nós</a>
+        <a href="#obras" class="block py-3 text-white text-sm font-semibold uppercase border-b border-white/10">Obras</a>
+        <a href="#contato" class="block py-3 text-white text-sm font-semibold uppercase">Contato</a>
+    </div>
+</header>
 
-        const FCarbonLanding = () => {
-          const [isMenuOpen, setIsMenuOpen] = useState(false);
-          const [scrolled, setScrolled] = useState(false);
-          const [openFaq, setOpenFaq] = useState(null);
 
-          useEffect(() => {
-            const handleScroll = () => setScrolled(window.scrollY > 40);
-            window.addEventListener('scroll', handleScroll);
-            return () => window.removeEventListener('scroll', handleScroll);
-          }, []);
+<!-- ═══════════════════════════════════════════ -->
+<!-- 2. VIDEO BANNER                            -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="relative w-full h-[50vh] md:h-[60vh] mt-[56px] overflow-hidden bg-[#113532]">
+    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=1920&q=80" alt="Obra de Infraestrutura" class="absolute inset-0 w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-black/20"></div>
+    <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-20 h-20 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center cursor-pointer hover:bg-white/30 transition-all">
+            <i data-lucide="play" class="w-8 h-8 text-white ml-1"></i>
+        </div>
+    </div>
+</section>
 
-          useEffect(() => {
-            lucide.createIcons();
-          }, [isMenuOpen, scrolled, openFaq]);
 
-          const scrollTo = (id) => {
-            const element = document.getElementById(id);
-            if (element) {
-              element.scrollIntoView({ behavior: 'smooth' });
-            }
-            setIsMenuOpen(false);
-          };
-
-          const faqData = [
-            {
-              q: "Vocês atendem todo o estado de São Paulo?",
-              a: "Sim, nossa equipe está preparada para atuar em projetos de loteamentos e incorporações em diversas regiões de São Paulo, sempre mantendo os mesmos padrões de qualidade."
-            },
-            {
-              q: "Vocês atuam apenas em loteamentos completos?",
-              a: "Não, atendemos desde pequenos empreendimentos até grandes loteamentos, oferecendo consultoria e soluções sob medida para cada necessidade."
-            },
-            {
-              q: "Vocês executam somente obras de alto padrão?",
-              a: "Embora sejamos especialistas em alto padrão, nosso foco principal é a excelência técnica em qualquer tipo de obra, garantindo o melhor resultado para o investimento."
-            },
-            {
-              q: "Vocês podem analisar um projeto já existente?",
-              a: "Sim, nossa equipe de engenharia oferece serviços de auditoria e otimização de projetos já iniciados, buscando maior eficiência e redução de custos."
-            }
-          ];
-
-          return (
-            <div className="min-h-screen bg-white font-['Inter',sans-serif] text-[#666666] antialiased selection:bg-[#2D6A65] selection:text-white">
-              
-              {/* HEADER PRINCIPAL */}
-              <header className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-white shadow-sm py-3' : 'bg-transparent py-5'}`}>
-                <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center text-[10px]">
-                  
-                  <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollTo('top')}>
-                    <img 
-                      src="assets/images/logo-fcon-engenharia-construcoes-01-custom-276x276.png" 
-                      alt="F/Carbon Logo" 
-                      className={`h-10 w-auto transition-all duration-300 ${scrolled ? '' : 'brightness-0 invert'}`} 
-                      onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='block'; }}
-                    />
-                    <div className="hidden font-black text-xl italic tracking-tighter" style={{color: scrolled ? '#113532' : 'white'}}>F/CARBON</div>
-                  </div>
-
-                  <nav className={`hidden md:flex items-center gap-10 font-bold uppercase tracking-widest ${scrolled ? 'text-[#113532]' : 'text-white'}`}>
-                    <button onClick={() => scrollTo('solucoes')} className="hover:text-[#2D6A65] transition-colors">Serviços</button>
-                    <button onClick={() => scrollTo('obras')} className="hover:text-[#2D6A65] transition-colors">Projetos</button>
-                    <button onClick={() => scrollTo('contato')} className="hover:text-[#2D6A65] transition-colors">Fale Conosco</button>
-                    <button onClick={() => scrollTo('faq')} className="hover:text-[#2D6A65] transition-colors">FAQ</button>
-                  </nav>
-
-                  <button onClick={() => scrollTo('top')} className={`hidden md:block py-2 px-6 rounded-full font-bold uppercase tracking-widest transition-all ${scrolled ? 'bg-[#113532] text-white' : 'bg-white text-[#113532]'}`}>
-                    Agendar Reunião
-                  </button>
-
-                  <button className={`md:hidden ${scrolled ? 'text-[#113532]' : 'text-white'}`} onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                    {isMenuOpen ? <i data-lucide="x" className="w-7 h-7"></i> : <i data-lucide="menu" className="w-7 h-7"></i>}
-                  </button>
-                </div>
-              </header>
-
-              {/* MOBILE MENU */}
-              {isMenuOpen && (
-                <div className="fixed inset-0 bg-white z-40 pt-24 px-6 flex flex-col gap-6 text-[#113532] font-bold text-xl uppercase tracking-widest">
-                  <button onClick={() => scrollTo('top')} className="text-left py-4 border-b border-gray-100">Home</button>
-                  <button onClick={() => scrollTo('solucoes')} className="text-left py-4 border-b border-gray-100">Serviços</button>
-                  <button onClick={() => scrollTo('obras')} className="text-left py-4 border-b border-gray-100">Projetos</button>
-                  <button onClick={() => scrollTo('faq')} className="text-left py-4 border-b border-gray-100">FAQ</button>
-                  <button onClick={() => scrollTo('contato')} className="text-left py-4">Contato</button>
-                </div>
-              )}
-
-              {/* HERO */}
-              <section id="top" className="relative min-h-screen w-full flex items-center bg-[#113532] py-24 md:py-0 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=2070" className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#113532]/90 via-[#113532]/60 to-transparent"></div>
-                <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid md:grid-cols-12 gap-12 items-center text-white">
-                    <div className="md:col-span-7">
-                       <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-[1.1] mb-6 drop-shadow-lg">
-                         Soluções completas em infraestrutura e edificações de alto padrão para Loteamentos e Incorporações em São Paulo
-                       </h1>
-                       <p className="text-white/80 text-lg max-w-xl mb-8 leading-relaxed">
-                         Trabalhamos para garantir que o seu empreendimento seja entregue com o máximo de qualidade, dentro do prazo e com o melhor custo-benefício.
-                       </p>
-                       <div className="flex flex-wrap gap-4">
-                          <button onClick={() => scrollTo('solucoes')} className="bg-[#2D6A65] px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-[#113532] transition-all">Quer saber mais?</button>
-                          <button onClick={() => scrollTo('contato')} className="border border-white px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-[#113532] transition-all">Contato</button>
-                       </div>
-                    </div>
-                    <div className="md:col-span-5 bg-white p-8 shadow-2xl rounded-sm text-[#113532]">
-                        <h3 className="font-black uppercase text-xl mb-6 text-center italic tracking-tighter">Peça seu orçamento abaixo</h3>
-                        <div className="space-y-4">
-                          <input type="text" placeholder="Nome Completo" className="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-[#2D6A65]" />
-                          <input type="email" placeholder="E-mail" className="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-[#2D6A65]" />
-                          <input type="tel" placeholder="Telefone / WhatsApp" className="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-[#2D6A65]" />
-                          <input type="text" placeholder="Sua Empresa" className="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-[#2D6A65]" />
-                          <select className="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-[#2D6A65]">
-                            <option>Como podemos ajudar?</option>
-                          </select>
-                          <button className="w-full bg-[#113532] text-white py-4 font-bold uppercase tracking-widest text-sm hover:bg-[#2D6A65] transition-all">Enviar Solicitação</button>
-                        </div>
-                    </div>
-                </div>
-              </section>
-
-              {/* STATS */}
-              <section className="bg-[#2D6A65] py-10">
-                  <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center text-white">
-                      <div><span className="block text-4xl font-black italic tracking-tighter">+14 anos</span><span className="block text-[10px] uppercase tracking-widest opacity-80 mt-1">de experiência de mercado</span></div>
-                      <div className="border-y md:border-y-0 md:border-x border-white/20 py-6 md:py-0"><span className="block text-4xl font-black italic tracking-tighter">+1 milhão de m²</span><span className="block text-[10px] uppercase tracking-widest opacity-80 mt-1">de infraestrutura executada</span></div>
-                      <div><span className="block text-4xl font-black italic tracking-tighter">+80 loteamentos</span><span className="block text-[10px] uppercase tracking-widest opacity-80 mt-1">atendidos com excelência</span></div>
-                  </div>
-              </section>
-
-              {/* DIFERENCIAIS */}
-              <section className="py-24 bg-white">
-                 <div className="max-w-7xl mx-auto px-6 text-center">
-                    <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#2D6A65] mb-4">Alguns dos diferenciais da nossa companhia</h4>
-                    <div className="grid md:grid-cols-3 gap-12 mt-16 text-[#113532]">
-                       <div className="p-8 group hover:-translate-y-2 transition-transform duration-500">
-                          <div className="bg-gray-50 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 text-[#2D6A65]"><i data-lucide="shield-check" className="w-10 h-10"></i></div>
-                          <h3 className="text-xl font-black uppercase italic tracking-tight leading-none mb-4">Experiência que reduz risco</h3>
-                          <p className="text-sm leading-relaxed text-gray-500">Com mais de 14 anos de atuação, entregamos projetos eficientes que minimizam riscos em cada etapa.</p>
-                       </div>
-                       <div className="p-8 group hover:-translate-y-2 transition-transform duration-500">
-                          <div className="bg-gray-50 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 text-[#2D6A65]"><i data-lucide="layers" className="w-10 h-10"></i></div>
-                          <h3 className="text-xl font-black uppercase italic tracking-tight leading-none mb-4">Solução completa</h3>
-                          <p className="text-sm leading-relaxed text-gray-500">Cuidamos de tudo, desde a infraestrutura inicial até as edificações finais, para sua total tranquilidade.</p>
-                       </div>
-                       <div className="p-8 group hover:-translate-y-2 transition-transform duration-500">
-                          <div className="bg-gray-50 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 text-[#2D6A65]"><i data-lucide="scaling" className="w-10 h-10"></i></div>
-                          <h3 className="text-xl font-black uppercase italic tracking-tight leading-none mb-4">Reengenharia e otimização</h3>
-                          <p className="text-sm leading-relaxed text-gray-500">Ajudamos a tornar o seu projeto mais inteligente, focando em redução de custos e prazos de execução.</p>
-                       </div>
-                    </div>
-                 </div>
-              </section>
-
-              {/* SOLUCOES */}
-              <section id="solucoes" className="py-24 bg-gray-50 text-[#113532]">
-                 <div className="max-w-7xl mx-auto px-6">
-                    <h2 className="text-3xl font-black uppercase italic tracking-tight mb-4 text-center md:text-left underline decoration-[#2D6A65] decoration-4 underline-offset-8">Nossas Soluções</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 text-white text-center">
-                       {[
-                         {n: "01", t: "Infraestrutura urbana"},
-                         {n: "02", t: "Edificação de alto padrão"},
-                         {n: "03", t: "Gestão e contenção"},
-                         {n: "04", t: "Estruturas metálicas"},
-                         {n: "05", t: "Obras de contrapartida"},
-                         {n: "06", t: "Projetos complementares e gerenciamento"}
-                       ].map((item, i) => (
-                         <div key={i} className="relative h-64 overflow-hidden group border border-gray-100 shadow-sm cursor-pointer">
-                            <img src={`https://images.unsplash.com/photo-${1541888946425 + i}-d81bb19480c5?q=80&w=600`} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                            <div className="absolute inset-0 bg-[#113532]/70 group-hover:bg-[#113532]/85 transition-all"></div>
-                            <div className="absolute inset-x-0 bottom-8 px-8"><span className="block text-5xl font-black italic opacity-20 mb-2">{item.n}</span><h4 className="text-xl font-black uppercase italic tracking-tighter leading-none">{item.t}</h4></div>
-                         </div>
-                       ))}
-                    </div>
-                 </div>
-              </section>
-
-              {/* SOBRE 1 */}
-              <section className="py-24 bg-white text-[#113532]">
-                 <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-                    <div>
-                       <h2 className="text-3xl font-black uppercase italic tracking-tight mb-6 leading-none">Seu parceiro perfeito!</h2>
-                       <div className="w-12 h-1 bg-[#2D6A65] mb-8"></div>
-                       <p className="text-gray-500 leading-relaxed mb-10 text-justify">
-                         Com sede em Campinas, a F/CARBON é dedicada a transformar projetos desafiadores em realidades sustentáveis e eficientes. Nossa história é marcada pela busca constante da excelência técnica e pelo compromisso com o sucesso de nossos parceiros em cada m² construído. Através de uma gestão rigorosa e visão inovadora, mitigamos riscos e maximizamos o VGV para incorporadores de todo o estado.
-                       </p>
-                       <div className="flex flex-wrap gap-4">
-                          <button className="bg-[#113532] text-white px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-[#2D6A65] transition-all">Nossa apresentação</button>
-                          <button onClick={() => scrollTo('contato')} className="border border-[#113532] px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-[#113532] hover:text-white transition-all">Agendar Reunião</button>
-                       </div>
-                    </div>
-                    <div className="rounded-sm overflow-hidden shadow-2xl skew-y-1"><img src="https://images.unsplash.com/photo-1503387762-592dea58ef23?q=80&w=1200" /></div>
-                 </div>
-              </section>
-
-              {/* HIGHLIGHT */}
-              <section className="py-24 bg-gray-50 text-[#113532] text-center">
-                 <div className="max-w-4xl mx-auto px-6">
-                    <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter mb-8 leading-none">
-                      Mais do que executar. Ajudamos a tornar o seu projeto mais inteligente.
-                    </h2>
-                    <p className="text-gray-500 leading-relaxed mb-10 font-light max-w-2xl mx-auto">
-                      Atuamos com Engenharia de Valor, focando na redução de custos sem comprometer a qualidade ou os prazos de entrega. Na F/CARBON, cada detalhe é pensado para otimizar o retorno sobre o seu investimento e garantir segurança jurídica total para o empreendimento.
-                    </p>
-                    <button onClick={() => scrollTo('contato')} className="bg-[#113532] text-white px-10 py-4 font-bold uppercase tracking-widest text-sm hover:bg-[#2D6A65] transition-all skew-x-[-10deg]">
-                       <span className="block skew-x-[10deg]">FALAR COM UM ESPECIALISTA</span>
-                    </button>
-                 </div>
-              </section>
-
-              {/* FAQ */}
-              <section id="faq" className="py-24 bg-white text-[#113532]">
-                 <div className="max-w-3xl mx-auto px-6 font-bold">
-                    <h2 className="text-3xl font-black uppercase italic tracking-tight mb-12 text-center">Perguntas Frequentes</h2>
-                    <div className="space-y-4">
-                      {faqData.map((item, i) => (
-                        <div key={i} className="border border-gray-100 shadow-sm overflow-hidden">
-                          <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex justify-between items-center p-6 text-left bg-[#113532] text-white hover:bg-[#2D6A65] transition-colors uppercase italic tracking-tight">
-                            <span>{i+1}- {item.q}</span>
-                            <i data-lucide={openFaq === i ? "chevron-up" : "chevron-down"} className="w-5 h-5"></i>
-                          </button>
-                          {openFaq === i && <div className="p-6 bg-gray-50 text-gray-500 leading-relaxed text-sm font-normal animate-fade-in">{item.a}</div>}
-                        </div>
-                      ))}
-                    </div>
-                 </div>
-              </section>
-
-              {/* FOOTER CTA */}
-              <section className="py-24 bg-[#113532] text-white text-center relative overflow-hidden">
-                 <div className="absolute inset-x-0 bottom-0 h-1 bg-[#2D6A65]"></div>
-                 <div className="max-w-4xl mx-auto px-6 relative z-10">
-                    <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter mb-8 leading-none">
-                      Se o seu projeto exige capacidade técnica, escala e previsibilidade, a conversa começa aqui.
-                    </h2>
-                    <button onClick={() => scrollTo('top')} className="bg-[#2D6A65] px-12 py-5 font-black uppercase tracking-widest text-sm hover:bg-white hover:text-[#113532] transition-all shadow-2xl">SOLICITAR ORÇAMENTO</button>
-                 </div>
-              </section>
-
-              {/* FOOTER */}
-              <footer id="contato" className="bg-[#F9F9F9] py-16 text-gray-400 text-xs font-bold uppercase tracking-widest">
-                 <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 text-center md:text-left">
-                    <div className="md:col-span-2">
-                       <div className="flex items-center justify-center md:justify-start gap-2 mb-6">
-                          <img src="assets/images/logo-fcon-engenharia-construcoes-01-custom-276x276.png" className="h-8 w-auto grayscale opacity-50" />
-                          <span className="text-[#113532] text-xl font-black italic tracking-tighter">F/CARBON</span>
-                       </div>
-                       <p className="max-w-sm mx-auto md:mx-0">Mais de quatorze anos de mercado operando com taxa de 0% de distrato ou abandono de obras no currículo do nosso núcleo técnico-diretivo.</p>
-                    </div>
-                    <div><h4 className="text-[#113532] italic mb-6">Contato</h4><ul><li>(14) 3206-0607</li><li className="mt-2 opacity-50">atendimento@fcarbon.com.br</li></ul></div>
-                    <div><h4 className="text-[#113532] italic mb-6">Explore</h4><ul className="flex flex-col gap-2"><li className="cursor-pointer" onClick={() => scrollTo('solucoes')}>Serviços</li><li className="cursor-pointer" onClick={() => scrollTo('obras')}>Projetos</li><li className="cursor-pointer" onClick={() => scrollTo('faq')}>FAQ</li></ul></div>
-                 </div>
-                 <div className="max-w-7xl mx-auto px-6 border-t border-gray-200 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center opacity-40">
-                    <p>© 2026 Grupo Fcon Carbon. Todos os direitos reservados.</p>
-                    <p className="mt-4 md:mt-0">Produzido por Alpha Factory Squads</p>
-                 </div>
-              </footer>
-
+<!-- ═══════════════════════════════════════════ -->
+<!-- 3. HERO: Texto + Formulário                -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="relative bg-[#113532] text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16 md:py-20 grid md:grid-cols-2 gap-12 items-start">
+        <div class="pt-4">
+            <h1 class="text-3xl md:text-[2.6rem] font-extrabold leading-tight mb-6">
+                Soluções completas em<br>
+                infraestrutura e edificações de<br>
+                alto padrão <span class="font-normal">para loteamentos e<br>
+                incorporações em São Paulo</span>
+            </h1>
+            <p class="text-white/70 text-sm leading-relaxed mb-8 max-w-md">
+                Trabalhamos para garantir que o seu empreendimento seja entregue com o máximo de qualidade, dentro do prazo e com o melhor custo-benefício do mercado.
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <a href="#sobre" class="bg-[#2D6A65] hover:bg-[#3a8a84] text-white text-xs font-bold uppercase tracking-wider px-6 py-3 transition-colors">Quer saber mais?</a>
+                <a href="#obras" class="border border-white/40 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider px-6 py-3 transition-colors">Nosso Portfólio</a>
+                <a href="#contato" class="border border-white/40 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider px-6 py-3 transition-colors">Contato</a>
             </div>
-          );
-        };
+        </div>
+        <div class="bg-white rounded-md shadow-2xl p-8 text-[#333]">
+            <h3 class="text-[#113532] font-extrabold text-lg mb-1 text-center">Preencha o Formulário abaixo</h3>
+            <p class="text-gray-400 text-xs text-center mb-6">e entraremos em contato o mais breve possível</p>
+            <form class="space-y-3" onsubmit="event.preventDefault()">
+                <input type="text" placeholder="Nome Completo" class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm bg-gray-50 focus:outline-none focus:border-[#2D6A65]"/>
+                <input type="email" placeholder="E-mail" class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm bg-gray-50 focus:outline-none focus:border-[#2D6A65]"/>
+                <input type="tel" placeholder="Telefone / WhatsApp" class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm bg-gray-50 focus:outline-none focus:border-[#2D6A65]"/>
+                <input type="text" placeholder="Sua Empresa" class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm bg-gray-50 focus:outline-none focus:border-[#2D6A65]"/>
+                <button type="submit" class="w-full bg-[#2D6A65] hover:bg-[#245854] text-white py-3 font-bold uppercase tracking-wider text-sm rounded transition-colors">Enviar Solicitação</button>
+            </form>
+        </div>
+    </div>
+</section>
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<FCarbonLanding />);
-        setTimeout(() => lucide.createIcons(), 500);
-    </script>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 4. SOBRE NÓS                               -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="sobre" class="bg-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#113532] mb-6">Sobre Nós</h2>
+        <div class="w-16 h-1 bg-[#2D6A65] mb-8"></div>
+        <p class="text-gray-500 leading-relaxed max-w-4xl mb-12 text-sm md:text-base">
+            F/Carbon é uma empresa idealizada para atender as exigências de mercado atreladas a grandes loteamentos, sempre em constante mudança, buscando entregar produtos e serviços de infraestrutura com excelência, utilizando as melhores práticas de gerenciamento e reengenharia de projetos. Direcionamos nossos esforços no planejamento, execução e controle rígido para mitigar o abandono de obras e resguardar o VGV do incorporador. Atendemos as cidades de São Paulo e do interior.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="aspect-[4/3] overflow-hidden rounded-sm">
+                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&q=80" alt="Terraplenagem" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+            </div>
+            <div class="aspect-[4/3] overflow-hidden rounded-sm">
+                <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&q=80" alt="Edificação" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+            </div>
+            <div class="aspect-[4/3] overflow-hidden rounded-sm">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="Estrutura Metálica" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 5. DIFERENCIAIS ESTRATÉGICOS               -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="bg-[#f7f7f7] py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#113532] mb-12">Diferenciais Estratégicos</h2>
+        <div class="relative pl-12 md:pl-14 space-y-14">
+            <div class="timeline-line"></div>
+            <div class="relative">
+                <div class="timeline-dot" style="top:4px;"></div>
+                <div>
+                    <h3 class="text-base font-bold text-[#113532] flex items-center gap-2 mb-2">
+                        <i data-lucide="search" class="w-5 h-5 text-[#2D6A65]"></i>
+                        Diagnóstico e Inteligência Técnica
+                    </h3>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-2xl">
+                        Realizamos um diagnóstico aprofundado de cada projeto, envolvendo a análise técnica dos projetos complementares básicos de loteamento para identificar oportunidades de economia e mitigação de riscos.
+                    </p>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="timeline-dot" style="top:4px;"></div>
+                <div>
+                    <h3 class="text-base font-bold text-[#113532] flex items-center gap-2 mb-2">
+                        <i data-lucide="settings" class="w-5 h-5 text-[#2D6A65]"></i>
+                        Controle e Gestão 360°
+                    </h3>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-2xl">
+                        Controle rígido em todas as etapas de execução, desde a terraplenagem até a entrega final. Nosso modelo de gestão é baseado em indicadores de desempenho para garantir prazo e qualidade.
+                    </p>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="timeline-dot" style="top:4px;"></div>
+                <div>
+                    <h3 class="text-base font-bold text-[#113532] flex items-center gap-2 mb-2">
+                        <i data-lucide="trending-up" class="w-5 h-5 text-[#2D6A65]"></i>
+                        Otimização e Portfólio
+                    </h3>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-2xl">
+                        Otimização inteligente de dados técnicos (drenagem, pavimentação, água e esgoto) buscando a maximização do retorno financeiro sem perda de escopo e cumprindo todas as normas vigentes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 6. OBRAS RECENTES (Grid 3x2)               -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="obras" class="bg-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#113532] mb-4 text-right">Obras Recentes</h2>
+        <div class="w-16 h-1 bg-[#2D6A65] mb-10 ml-auto"></div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="aspect-[4/3] overflow-hidden group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Obra 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+            </div>
+            <div class="aspect-[4/3] overflow-hidden group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=600&q=80" alt="Obra 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+            </div>
+            <div class="aspect-[4/3] overflow-hidden group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt="Obra 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+            </div>
+            <div class="aspect-[4/3] overflow-hidden group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Obra 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+            </div>
+            <div class="aspect-[4/3] overflow-hidden group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=600&q=80" alt="Obra 5" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+            </div>
+            <div class="aspect-[4/3] overflow-hidden group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Obra 6" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 7. CAPACIDADE TÉCNICA                      -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="bg-[#113532] text-white py-16 md:py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+            <h2 class="text-2xl md:text-3xl font-extrabold leading-tight mb-6">
+                Uma empresa formada por<br>experiência de campo,<br>capacidade técnica e<br>compromisso de entrega.
+            </h2>
+            <div class="w-12 h-1 bg-[#2D6A65] mb-6"></div>
+            <p class="text-white/70 text-sm leading-relaxed mb-4">
+                Mais de quatorze anos de mercado operando com taxa de 0% de distrato ou abandono de obras no currículo do nosso núcleo técnico-diretivo.
+            </p>
+            <p class="text-white/60 text-sm leading-relaxed mb-4 italic">
+                "A F/CARBON atua com soluções de alto nível em infraestrutura de loteamentos, urbanização e edificações diferenciadas, entregando mais de 1 milhão de m² de infraestrutura executada."
+            </p>
+            <p class="text-white/60 text-sm leading-relaxed">
+                Nosso compromisso é com a qualidade final da entrega. Combinamos experiência prática de campo com rigor técnico para garantir resultados que superam expectativas.
+            </p>
+        </div>
+        <div class="rounded-sm overflow-hidden shadow-lg">
+            <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=1200&q=80" alt="Edificação de alto padrão" class="w-full h-auto"/>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 8. NOSSOS CLIENTES                         -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="bg-white py-14 border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-xl font-extrabold text-[#113532] mb-10 text-center">Nossos Clientes</h2>
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-14 opacity-70 grayscale">
+            <span class="text-lg md:text-xl font-extrabold text-gray-700 tracking-tight">CIPASA</span>
+            <span class="text-lg md:text-xl font-extrabold text-gray-700 tracking-tight flex items-center gap-1">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="#888"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#888" stroke-width="2"/></svg>
+                alphaville
+            </span>
+            <span class="text-lg md:text-xl font-extrabold text-gray-700 tracking-tight">DIRECIONAL</span>
+            <span class="text-lg md:text-xl font-extrabold text-gray-700 tracking-tight flex items-center gap-1">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#888"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7z"/></svg>
+                ZOPONE
+            </span>
+            <span class="text-lg md:text-xl font-extrabold text-gray-700 tracking-tight">TAMBORÉ</span>
+            <span class="text-lg md:text-xl font-extrabold text-gray-700 tracking-tight">Lote<span class="text-[#2D6A65]">5</span></span>
+            <span class="text-lg md:text-xl font-extrabold text-gray-700 tracking-tight">FIVE <span class="text-[#2D6A65]">01</span></span>
+            <span class="text-lg md:text-xl font-extrabold italic text-gray-700 tracking-tight">Ducati</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 9. BLOCO DE CONVERSÃO FINAL                -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="contato" class="relative overflow-hidden">
+    <div class="grid md:grid-cols-2 min-h-[500px]">
+        <!-- CTA Esquerda -->
+        <div class="bg-[#113532] text-white px-8 md:px-16 py-16 flex flex-col justify-center relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-[#2D6A65]/20 rounded-bl-full"></div>
+            <h2 class="text-2xl md:text-3xl font-extrabold leading-tight mb-6 relative z-10">
+                Se o seu projeto exige<br>
+                capacidade técnica,<br>
+                escala e previsibilidade,<br>
+                a conversa começa aqui.
+            </h2>
+            <p class="text-white/60 text-sm leading-relaxed mb-8 max-w-md">
+                Agende uma reunião com o nosso time técnico e descubra como podemos transformar o seu empreendimento.
+            </p>
+            <a href="#header" class="inline-block bg-[#2D6A65] hover:bg-[#3a8a84] text-white text-xs font-bold uppercase tracking-wider px-8 py-3.5 transition-colors w-fit">
+                Solicitar Orçamento
+            </a>
+        </div>
+        <!-- Form sobre imagem aérea -->
+        <div class="relative bg-[#1a4a46] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80" alt="Vista aérea de loteamento" class="absolute inset-0 w-full h-full object-cover opacity-30"/>
+            <div class="relative z-10 px-8 md:px-16 py-16 flex flex-col justify-center h-full">
+                <h3 class="text-white font-extrabold text-lg mb-1">Preencha o Formulário abaixo</h3>
+                <p class="text-white/50 text-xs mb-6">e entraremos em contato o mais breve possível</p>
+                <form class="space-y-3 max-w-md" onsubmit="event.preventDefault()">
+                    <input type="text" placeholder="Nome Completo" class="w-full border border-white/20 bg-white/10 backdrop-blur-sm rounded px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-[#2D6A65]"/>
+                    <input type="email" placeholder="E-mail" class="w-full border border-white/20 bg-white/10 backdrop-blur-sm rounded px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-[#2D6A65]"/>
+                    <input type="tel" placeholder="Telefone / WhatsApp" class="w-full border border-white/20 bg-white/10 backdrop-blur-sm rounded px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-[#2D6A65]"/>
+                    <input type="text" placeholder="Sua Empresa" class="w-full border border-white/20 bg-white/10 backdrop-blur-sm rounded px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-[#2D6A65]"/>
+                    <button type="submit" class="w-full bg-[#2D6A65] hover:bg-[#3a8a84] text-white py-3 font-bold uppercase tracking-wider text-sm rounded transition-colors">Enviar Solicitação</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 10. FOOTER                                 -->
+<!-- ═══════════════════════════════════════════ -->
+<footer class="bg-[#0d2b28] text-white/50 py-12">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
+        <div class="md:col-span-1">
+            <div class="flex items-center gap-2 mb-4">
+                <img src="assets/images/logo-fcon-engenharia-construcoes-01-custom-276x276.png" alt="Logo" class="h-7 w-auto brightness-0 invert opacity-50" onerror="this.style.display='none'"/>
+                <img src="assets/images/faviconasset-1-128x128.png" alt="Logo" class="h-7 w-auto brightness-0 invert opacity-50" onerror="this.style.display='none'"/>
+            </div>
+            <p class="text-xs leading-relaxed">
+                Soluções completas em infraestrutura e edificações de alto padrão para loteamentos e incorporações em São Paulo.
+            </p>
+        </div>
+        <div>
+            <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Contato</h4>
+            <ul class="space-y-2 text-xs">
+                <li>São Paulo - SP</li>
+                <li>(14) 3206-0607</li>
+                <li>atendimento@fcarbon.com.br</li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Navegação Rápida</h4>
+            <ul class="space-y-2 text-xs">
+                <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Nós</a></li>
+                <li><a href="#obras" class="hover:text-white transition-colors">Portfólio</a></li>
+                <li><a href="#contato" class="hover:text-white transition-colors">Contato</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Endereço</h4>
+            <ul class="space-y-2 text-xs">
+                <li>Rua Eng. Saint Martin, 24-75</li>
+                <li>Bauru - SP | 17012-056</li>
+            </ul>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-[10px] text-white/30">
+        <p>© 2026 Grupo Fcon/Carbon. Todos os direitos reservados. Desenvolvido por Alpha Marketing Digital</p>
+        <p class="mt-2 md:mt-0">Produzido por Alpha Factory Squads</p>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+</script>
 </body>
 </html>
