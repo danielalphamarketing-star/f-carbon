@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F/CARBON - Engenharia de Infraestrutura e Loteamentos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .logo-fallback { font-family: 'Inter', sans-serif; font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const THEME = {
+          colors: {
+            primary: '#113532',     // Base Dark Verde
+            accent: '#2D6A65',      // Verde/Teal FCarbon (Destaques, Sublinhados)
+            surface: '#FFFFFF',     // Fundo Branco Real
+            surfaceAlt: '#F9F9F9',  // Fundo cinza ultraleve (seções alternadas)
+            textMain: '#113532',    // Títulos escuros 
+            textBody: '#666666',    // Texto corrido suave
+          }
+        };
+
+        const FCarbonLanding = () => {
+          const [isMenuOpen, setIsMenuOpen] = useState(false);
+          const [scrolled, setScrolled] = useState(false);
+
+          useEffect(() => {
+            const handleScroll = () => setScrolled(window.scrollY > 40);
+            window.addEventListener('scroll', handleScroll);
+            return () => window.removeEventListener('scroll', handleScroll);
+          }, []);
+
+          useEffect(() => {
+            lucide.createIcons();
+          }, [isMenuOpen, scrolled]);
+
+          const scrollTo = (id) => {
+            const element = document.getElementById(id);
+            if (element) {
+              element.scrollIntoView({ behavior: 'smooth' });
+            }
+            setIsMenuOpen(false);
+          };
+
+          return (
+            <div className="min-h-screen bg-white font-['Inter',sans-serif] text-[#666666] antialiased selection:bg-[#2D6A65] selection:text-white">
+              
+              {/* HEADER PRINCIPAL */}
+              <header className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-white shadow-sm py-3' : 'bg-transparent py-5'}`}>
+                <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
+                  
+                  {/* LOGO FCARBON */}
+                  <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollTo('top')}>
+                    <img 
+                      src="assets/images/logo-fcon-engenharia-construcoes-01-custom-276x276.png" 
+                      alt="F/Carbon Logo" 
+                      className={`h-12 w-auto transition-all duration-300 ${scrolled ? '' : 'brightness-0 invert'}`}
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.nextSibling.style.display = 'block';
+                      }}
+                    />
+                    <div className="logo-fallback hidden text-2xl" 
+                         style={{ color: scrolled ? '#113532' : 'white' }}>
+                      F/CARBON<span className="text-[#2D6A65]">.</span>
+                    </div>
+                  </div>
+
+                  {/* MENU DESKTOP */}
+                  <nav className={`hidden md:flex items-center gap-8 font-semibold text-sm uppercase tracking-widest ${scrolled ? 'text-[#113532]' : 'text-white'}`}>
+                    <button onClick={() => scrollTo('top')} className="hover:text-[#2D6A65] transition-colors">Home</button>
+                    <button onClick={() => scrollTo('empresa')} className="hover:text-[#2D6A65] transition-colors">Empresa</button>
+                    <button onClick={() => scrollTo('obras')} className="hover:text-[#2D6A65] transition-colors">Obras</button>
+                    <button onClick={() => scrollTo('lideranca')} className="hover:text-[#2D6A65] transition-colors">Liderança</button>
+                    <button onClick={() => scrollTo('contato')} className="hover:text-[#2D6A65] transition-colors">Contato</button>
+                  </nav>
+
+                  <button className={`md:hidden ${scrolled ? 'text-[#113532]' : 'text-white'}`} onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                    {isMenuOpen ? <i data-lucide="x" className="w-7 h-7"></i> : <i data-lucide="menu" className="w-7 h-7"></i>}
+                  </button>
+                </div>
+              </header>
+
+              {/* MOBILE MENU */}
+              {isMenuOpen && (
+                <div className="fixed inset-0 bg-white z-40 pt-24 px-6 flex flex-col gap-6 text-[#113532] font-bold text-xl uppercase tracking-widest">
+                  <button onClick={() => scrollTo('top')} className="text-left py-4 border-b border-gray-100">Home</button>
+                  <button onClick={() => scrollTo('empresa')} className="text-left py-4 border-b border-gray-100">A Empresa</button>
+                  <button onClick={() => scrollTo('obras')} className="text-left py-4 border-b border-gray-100">Obras Recentes</button>
+                  <button onClick={() => scrollTo('lideranca')} className="text-left py-4 border-b border-gray-100">Liderança</button>
+                  <button onClick={() => scrollTo('contato')} className="text-left py-4">Contato</button>
+                </div>
+              )}
+
+              {/* 1. HERO SECTION */}
+              <section id="top" className="relative h-[80vh] md:h-screen w-full flex items-center justify-center overflow-hidden bg-[#113532]">
+                <img 
+                  src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=2070" 
+                  alt="Infrastructure background" 
+                  className="absolute inset-0 w-full h-full object-cover opacity-50"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60"></div>
+                <div className="relative z-10 text-center px-6">
+                  <h1 className="text-white text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 drop-shadow-2xl">
+                    Excelência em Infraestrutura
+                  </h1>
+                  <p className="text-white/80 text-lg md:text-xl font-light max-w-2xl mx-auto uppercase tracking-widest">
+                    Engenharia de precisão para loteamentos de alto padrão
+                  </p>
+                </div>
+              </section>
+
+              {/* 2. A EMPRESA */}
+              <section id="empresa" className="py-24 md:py-32 bg-white">
+                <div className="max-w-4xl mx-auto px-6 text-center">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#113532] uppercase tracking-tight mb-4">A Empresa</h2>
+                  <div className="w-16 h-1 bg-[#2D6A65] mx-auto mb-10"></div>
+                  <p className="text-lg md:text-xl text-[#666666] leading-relaxed font-light">
+                    F/Carbon é referência em infraestrutura para grandes loteamentos. Nossa expertise mitiga riscos para o incorporador através de uma reengenharia rigorosa de projetos, garantindo obras com 0% de histórico de abandono ou atraso técnico. Atuamos em todo o estado de São Paulo com foco em qualidade e governança.
+                  </p>
+                </div>
+              </section>
+
+              {/* 3. LINHA DO TEMPO */}
+              <section className="py-24 bg-[#F9F9F9]">
+                <div className="max-w-5xl mx-auto px-6">
+                   <h2 className="text-2xl font-bold text-[#113532] uppercase tracking-tight mb-12 text-center md:text-left">Diferenciais Estratégicos</h2>
+                   <div className="space-y-12 border-l-2 border-gray-200 ml-4 pl-8 md:pl-12">
+                      <div className="relative">
+                        <div className="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-[#2D6A65]"></div>
+                        <h4 className="font-bold text-[#113532] uppercase text-xl mb-2">Diagnóstico e Reengenharia</h4>
+                        <p>Otimização técnica para reduzir custos sem perda de performance hídrica ou estrutural.</p>
+                      </div>
+                      <div className="relative">
+                        <div className="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-[#2D6A65]"></div>
+                        <h4 className="font-bold text-[#113532] uppercase text-xl mb-2">Execução de Ponta a Ponta</h4>
+                        <p>Do movimento de terra à finalização de áreas de lazer em loteamentos de luxo.</p>
+                      </div>
+                      <div className="relative">
+                        <div className="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-[#2D6A65]"></div>
+                        <h4 className="font-bold text-[#113532] uppercase text-xl mb-2">Governança e Prontidão</h4>
+                        <p>Controle rígido de cronograma e fiscalização contínua das normas ABNT.</p>
+                      </div>
+                   </div>
+                </div>
+              </section>
+
+              {/* 4. OBRAS */}
+              <section id="obras" className="py-24 bg-white">
+                <div className="max-w-7xl mx-auto px-6 text-center">
+                  <h2 className="text-3xl font-bold text-[#113532] uppercase mb-12">Obras Recentes</h2>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
+                    <div className="relative aspect-square overflow-hidden group">
+                      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=600" className="w-full h-full object-cover transition duration-700 group-hover:scale-110" />
+                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                        <span className="text-white font-bold tracking-widest uppercase">Strata Slope</span>
+                      </div>
+                    </div>
+                    <div className="relative aspect-square overflow-hidden group border-x border-white">
+                      <img src="https://images.unsplash.com/photo-1503387762-592dea58ef23?q=80&w=600" className="w-full h-full object-cover transition duration-700 group-hover:scale-110" />
+                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                        <span className="text-white font-bold tracking-widest uppercase">Solo Grampeado</span>
+                      </div>
+                    </div>
+                    <div className="relative aspect-square overflow-hidden group">
+                      <img src="https://images.unsplash.com/photo-1504307651254-35680f3366d4?q=80&w=600" className="w-full h-full object-cover transition duration-700 group-hover:scale-110" />
+                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                        <span className="text-white font-bold tracking-widest uppercase">Alphaville Nova Esplanada</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* 5. CLIENTES */}
+              <section className="py-20 bg-white border-y border-gray-100">
+                <div className="max-w-7xl mx-auto px-6">
+                  <div className="grid grid-cols-2 md:grid-cols-5 gap-12 items-center opacity-40 grayscale">
+                    <span className="text-center font-bold text-xl uppercase tracking-widest">Alphaville</span>
+                    <span className="text-center font-bold text-xl uppercase tracking-widest">Damha</span>
+                    <span className="text-center font-bold text-xl uppercase tracking-widest">Perplan</span>
+                    <span className="text-center font-bold text-xl uppercase tracking-widest">Cyrela</span>
+                    <span className="text-center font-bold text-xl uppercase tracking-widest">Five 5</span>
+                  </div>
+                </div>
+              </section>
+
+              {/* FOOTER */}
+              <footer id="contato" className="bg-[#113532] text-white/60 py-20">
+                <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-16">
+                  <div>
+                    <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-6">F/CARBON.</h3>
+                    <p className="mb-8">Excelência e segurança jurídica na execução de infraestrutura pesada.</p>
+                    <button className="bg-[#2D6A65] text-white px-8 py-3 uppercase tracking-widest text-xs font-bold hover:bg-white hover:text-[#113532] transition-all">
+                      Falar com Engenheiro
+                    </button>
+                  </div>
+                  <div>
+                    <h4 className="text-white font-bold uppercase mb-6 text-sm tracking-widest">Localização</h4>
+                    <p>Rua Engenheiro Saint Martin, 24-75<br />Bauru - SP | 17012-056</p>
+                  </div>
+                  <div>
+                    <h4 className="text-white font-bold uppercase mb-6 text-sm tracking-widest">Contato</h4>
+                    <p>(14) 3206-0607<br />atendimento@fcarbon.com.br</p>
+                  </div>
+                </div>
+                <div className="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-white/10 text-xs">
+                  © 2026 Grupo Fcon Carbon. Todos os direitos reservados.
+                </div>
+              </footer>
+
+            </div>
+          );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<FCarbonLanding />);
+        setTimeout(() => lucide.createIcons(), 500);
+    </script>
+</body>
+</html>
